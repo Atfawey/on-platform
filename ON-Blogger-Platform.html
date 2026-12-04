@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ON - منصة أون التعليمية | By Mr.Sayed Mahrous</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial;background:#fdf6e3;color:#222}
+header{background:linear-gradient(135deg,#0b2a4a,#122f5e 55%,#b8860b);color:#fff;padding:18px 14px;text-align:center;position:sticky;top:0;z-index:10}
+header h1{margin:0;font-size:34px;letter-spacing:2px}header h1 span{color:#ffd700}
+header p{margin:6px 0 0;opacity:.95}.gold{color:#ffd700}
+nav{display:flex;gap:8px;overflow:auto;padding:10px;background:#fff;position:sticky;top:0;z-index:9;box-shadow:0 2px 8px #0001}
+nav button{white-space:nowrap;border:2px solid #b8860b;background:#fff7d6;padding:10px 14px;border-radius:999px;font-weight:bold;cursor:pointer}
+nav button.active,nav button:hover{background:#b8860b;color:#fff}
+.wrap{max-width:1100px;margin:auto;padding:14px}
+.card{background:#fff;border:2px solid #e8d27a;border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 4px 14px #0001}
+.hero{background:linear-gradient(135deg,#fff3b0,#ffe9a8);border:3px solid #b8860b;border-radius:22px;padding:18px;text-align:center}
+.btn{background:#b8860b;color:#fff;border:0;padding:12px 18px;border-radius:12px;font-weight:bold;cursor:pointer;margin:4px}
+.btn.blue{background:#0b2a4a}.btn.green{background:#1a8a4a}.btn.red{background:#c0392b}
+input,select,textarea{width:100%;padding:12px;border:2px solid #ddd;border-radius:12px;margin:6px 0;font-family:inherit}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.lesson{border:2px solid #eee;border-radius:16px;padding:14px;background:#fffef5}
+.lesson img{width:100%;height:140px;object-fit:cover;border-radius:12px}
+.badge{display:inline-block;background:#ffd700;padding:4px 10px;border-radius:999px;font-weight:bold;margin:2px}
+.q{border:1px solid #eee;border-radius:12px;padding:12px;margin:8px 0}
+.opt{display:block;width:100%;text-align:right;background:#f7f7f7;border:1px solid #ddd;padding:10px;border-radius:10px;margin:5px 0;cursor:pointer}
+.opt.correct{background:#d4edda}.opt.wrong{background:#f8d7da}
+.hidden{display:none}.flex{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+table{width:100%;border-collapse:collapse}td,th{border:1px solid #eee;padding:8px;text-align:right}
+footer{background:#0b2a4a;color:#fff;text-align:center;padding:20px;margin-top:20px}
+.small{font-size:13px;color:#666}.stars{font-size:22px}
+.progress{height:14px;background:#eee;border-radius:999px;overflow:hidden}.progress div{height:100%;background:linear-gradient(90deg,#ffd700,#b8860b);width:0%}
+@media(max-width:600px){header h1{font-size:26px}}
+</style>
+</head>
+<body>
+<header>
+<h1>ON <span>أون</span> ☀️</h1>
+<p>من أون .. أول جامعة عرفتها البشرية ، إلى كل بيت مصري | منهج وزارة التربية والتعليم المصرية 2026-2027</p>
+<p><b>By : Mr.Sayed Mahrous</b> | <span id="userLine">زائر - اضغط دخول</span></p>
+</header>
+<nav id="mainNav">
+<button onclick="show('home')" class="active">🏠 الرئيسية</button>
+<button onclick="show('library')">📚 المكتبة</button>
+<button onclick="show('exams')">📝 امتحانات</button>
+<button onclick="show('games')">🎮 ألعاب</button>
+<button onclick="show('dashboard')">👤 لوحتي</button>
+<button onclick="show('login')">🔑 دخول</button>
+<button onclick="enableSound()">🔊 فعّل الصوت</button>
+</nav>
+<div class="wrap">
+<!-- HOME -->
+<div id="home">
+<div class="hero">
+<h2>☀️ أهلاً بيك في أون - مدينة الشمس والعلم</h2>
+<p>أون هي هليوبوليس .. أقدم جامعة في التاريخ. درس فيها العلماء، ومنها بدأ نور العلم. النهارده بنكمل المسيرة مع أولادنا.</p>
+<p><span class="badge">⭐ نقاطك: <span id="pointsHome">0</span></span> <span class="badge">📖 دروس منجزة: <span id="doneHome">0</span></span></p>
+<input id="studentName" placeholder="اكتب اسم الطالب هنا .. مثال: أحمد" oninput="saveName()">
+<div class="flex" style="justify-content:center">
+<button class="btn" onclick="show('library')">ابدأ التعلم 📚</button>
+<button class="btn blue" onclick="show('exams')">امتحان سريع 📝</button>
+<button class="btn green" onclick="show('games')">العب وتعلم 🎮</button>
+</div>
+</div>
+<div class="card"><h3>🎓 اختار صفك</h3><div class="flex" id="grades"></div><p class="small">اختار الصف وهيظهرلك مواده ودروسه تحت في المكتبة.</p></div>
+<div class="card"><h3>📚 المواد</h3><div class="grid" id="subjectsHome"></div></div>
+<div class="card"><h3>🏛️ قصة أون</h3><p>في مصر القديمة، كانت مدينة <b>أون</b> هي مدينة الشمس ومركز العلم في العالم كله. فيها اتبنت أول جامعة، واتعلم فيها الفلك والطب والرياضيات والكتابة. احنا في منصة ON بناخد نفس الروح: العلم نور، والطالب هو شمس المستقبل.</p></div>
+</div>
+
+<!-- LIBRARY -->
+<div id="library" class="hidden">
+<div class="card"><h3>📚 المكتبة الكاملة - دروس وشرح بالصوت والصورة</h3>
+<input id="searchBox" placeholder="ابحث عن درس .. مثال: الكسور، Present Simple، النبات" oninput="renderLessons()">
+<select id="filterSubject" onchange="renderLessons()"><option value="">كل المواد</option></select>
+<div id="lessons"></div></div>
+</div>
+
+<!-- EXAMS -->
+<div id="exams" class="hidden">
+<div class="card"><h3>📝 امتحانات شاملة - من أكثر الأسئلة تكراراً</h3><p>كل امتحان 10 أسئلة، ولو جبت 85%+ هتاخد شهادة تفوق باسمك.</p><div id="examArea"></div></div>
+<div class="card"><h3>⭐ بنك الأسئلة المتكررة</h3><div id="bank"></div></div>
+</div>
+
+<!-- GAMES -->
+<div id="games" class="hidden">
+<div class="card"><h3>🎮 العب وتعلم - اجمع البرديات الذهبية</h3>
+<p>نقاطك: <b id="pointsGame">0</b> | <button class="btn" onclick="memoryGame()">لعبة الذاكرة 🧠</button> <button class="btn blue" onclick="speedGame()">تحدي السرعة ⏱️</button> <button class="btn green" onclick="listenGame()">اسمع واختار 🔊</button></p>
+<div id="gameArea" class="card">اضغط على لعبة عشان تبدأ</div></div>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashboard" class="hidden">
+<div class="card"><h3>👤 لوحتي - <span id="dashRole">طالب</span></h3><p>الاسم: <b id="dashName">-</b> | الصف: <b id="dashGrade">-</b> | النقاط: <b id="dashPoints">0</b></p><div class="progress"><div id="dashProg"></div></div><p id="dashMsg">سجل دخولك عشان تشوف لوحتك.</p></div>
+<div class="card" id="teacherBox"><h3>👨‍🏫 لوحة المعلم - أضف درس / واجب</h3>
+<input id="tTitle" placeholder="عنوان الدرس"><input id="tSubject" placeholder="المادة"><textarea id="tBody" placeholder="شرح الدرس .. اكتب الشرح هنا"></textarea><button class="btn" onclick="addLesson()">➕ أضف الدرس للمكتبة</button>
+<input id="hwText" placeholder="واجب جديد .. مثال: حل صفحة 12 رياضيات"><button class="btn blue" onclick="addHW()">➕ أضف واجب</button><div id="hwList"></div></div>
+<div class="card" id="adminBox"><h3>👑 لوحة الأدمن - Mr.Sayed Mahrous</h3><p>إجمالي الطلاب المسجلين: <b id="totalUsers">0</b> | إجمالي الدروس: <b id="totalLessons">0</b> | إجمالي الواجبات: <b id="totalHW">0</b></p>
+<input id="newSubject" placeholder="أضف مادة جديدة"><button class="btn" onclick="addSubject()">➕ أضف مادة</button><button class="btn red" onclick="clearAll()">🗑️ مسح بيانات الطلاب (للأدمن فقط)</button><div id="usersList"></div></div>
+<div class="card"><h3>📋 واجباتي</h3><div id="myHW"></div><h3>🏆 شهاداتي</h3><div id="certs"></div></div>
+</div>
+
+<!-- LOGIN -->
+<div id="login" class="hidden">
+<div class="card"><h3>🔑 دخول المنصة</h3>
+<select id="role"><option value="طالب">طالب</option><option value="معلم">معلم</option><option value="أدمن">أدمن</option></select>
+<input id="loginName" placeholder="الاسم"><input id="loginGrade" placeholder="الصف - مثال: الصف الخامس">
+<input id="loginCode" placeholder="الكود - جرب: STUDENT-2026 أو TEACHER-ON أو ADMIN-ON">
+<input id="loginPass" type="password" placeholder="كلمة السر - جرب: on1234">
+<button class="btn" onclick="doLogin()">دخول ✅</button>
+<p class="small">حسابات تجريبية: طالب STUDENT-2026 / معلم TEACHER-ON / أدمن ADMIN-ON - كلمة السر لأي حساب: on1234</p></div>
+</div>
+</div>
+<footer><h2>ON ☀️ أون</h2><p>على خطى أجدادنا في أون .. العلم نور</p><p><b>By : Mr.Sayed Mahrous</b></p><p class="small">منصة تعليمية - منهج مصري 2026-2027 - انسخ هذا الملف والصقه في بلوجر كصفحة جديدة</p></footer>
+<script>
+let LESSONS=[
+{id:1,grade:"KG2",subject:"English",title:"الحروف A - E",img:"https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=800",body:"A Apple 🍎 - B Ball ⚽ - C Cat 🐱 - D Dog 🐶 - E Elephant 🐘 . ننطق كل حرف ونكرره 3 مرات.",exam:"أكثر سؤال: اختار الحرف الصحيح لكلمة Cat ؟ الإجابة: C",qs:[{q:"كلمة Apple تبدأ بحرف؟",o:["A","B","C","D"],a:0},{q:"Cat معناها؟",o:["كلب","قطة","أسد","فيل"],a:1}]},
+{id:2,grade:"الصف الثالث",subject:"رياضيات",title:"الكسور - نصف وربع",img:"https://images.unsplash.com/photo-1596495578065-6e0763fa1178?w=800",body:"الكسر = جزء من الكل. 1/2 = نصف، 1/4 = ربع. مثال: لو قسمت التفاحة نصفين، كل جزء = 1/2.",exam:"سؤال متكرر جداً: 1/2 + 1/2 = ؟ الإجابة: 1 صحيح",qs:[{q:"1/2 + 1/2 = ؟",o:["1","2","1/4","0"],a:0},{q:"ربع التفاحة = ؟",o:["1/2","1/4","1/3","2"],a:1}]},
+{id:3,grade:"الصف الرابع",subject:"علوم",title:"نمو النبات ودورة الماء",img:"https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?w=800",body:"النبات يحتاج: ماء + ضوء الشمس + هواء + تربة. ينمو من بذرة → ساق → أوراق → زهرة. دورة الماء: تبخر → تكثف → هطول.",exam:"أكثر نقطة: النبات يصنع غذاءه بعملية البناء الضوئي.",qs:[{q:"النبات يحتاج لينمو؟",o:["ماء وشمس","حجر فقط","ظلام","ثلج"],a:0},{q:"دورة الماء تبدأ بـ؟",o:["التبخر","الهطول","التكثف","الذوبان"],a:0}]},
+{id:4,grade:"الصف الخامس",subject:"عربي",title:"الجملة الاسمية والفعلية",img:"https://images.unsplash.com/photo-1512314889357-e157c22f938d?w=800",body:"الجملة الاسمية تبدأ باسم: الشمس ساطعة. الجملة الفعلية تبدأ بفعل: تشرق الشمس. المبتدأ + الخبر = جملة اسمية.",exam:"سؤال متكرر: حدد نوع الجملة: (يلعب أحمد) - فعلية لأنها بدأت بفعل.",qs:[{q:"(الشمس ساطعة) نوعها؟",o:["اسمية","فعلية","حرفية","شرطية"],a:0},{q:"(يشرح المعلم) نوعها؟",o:["اسمية","فعلية","اسمية وفعلية","لا شيء"],a:1}]},
+{id:5,grade:"الصف الأول الإعدادي",subject:"English",title:"Present Simple - المضارع البسيط",img:"https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=800",body:"نستخدمه للحقائق والعادات: I play - He plays (نضيف s مع he/she/it). مثال: The sun rises in the east.",exam:"أكثر خطأ: مع He نضيف s للفعل: He plays not play.",qs:[{q:"He ___ football every day.",o:["play","plays","played","playing"],a:1},{q:"I ___ to school.",o:["go","goes","went","going"],a:0}]},
+{id:6,grade:"الصف الثاني الثانوي",subject:"فيزياء",title:"الحركة والقوة",img:"https://images.unsplash.com/photo-1532094349884-543bc11b234d?w=800",body:"السرعة = المسافة ÷ الزمن. القوة = الكتلة × العجلة. قانون نيوتن الأول: الجسم يبقى على حالته ما لم تؤثر عليه قوة.",exam:"قانون متكرر: F = m × a",qs:[{q:"السرعة = ؟",o:["المسافة ÷ الزمن","الكتلة × الزمن","القوة + الكتلة","المسافة × الزمن"],a:0},{q:"وحدة القوة؟",o:["نيوتن","متر","ثانية","كيلو"],a:0}]},
+{id:7,grade:"الصف الثالث الثانوي",subject:"تاريخ",title:"ثورة 1919 وسعد زغلول",img:"https://images.unsplash.com/photo-1539768942893-daf53e448371?w=800",body:"قامت ثورة 1919 بقيادة سعد زغلول بعد نفيه. نتيجتها: تصريح 28 فبراير 1922 واستقلال مصر الجزئي، ودستور 1923.",exam:"سؤال مقالي متكرر: ما نتائج ثورة 1919؟",qs:[{q:"قائد ثورة 1919؟",o:["سعد زغلول","مصطفى كامل","عرابي","النحاس"],a:0},{q:"تصريح الاستقلال كان سنة؟",o:["1922","1919","1936","1952"],a:0}]},
+{id:8,grade:"الصف السادس",subject:"دراسات",title:"نهر النيل - شريان الحياة",img:"https://images.unsplash.com/photo-1503174971373-b1f69850bded?w=800",body:"نهر النيل أطول أنهار العالم، ينبع من بحيرة فيكتوريا، ويصب في البحر المتوسط، ويتفرع لفرعي دمياط ورشيد.",exam:"أكثر سؤال: أين يصب النيل؟ في البحر المتوسط.",qs:[{q:"ينبع النيل من؟",o:["بحيرة فيكتوريا","البحر الأحمر","الصحراء","النيل الأزرق فقط"],a:0},{q:"يصب النيل في؟",o:["البحر المتوسط","البحر الأحمر","المحيط","الخليج"],a:0}]}
+];
+let GRADES=["KG1","KG2","الصف الأول","الصف الثاني","الصف الثالث","الصف الرابع","الصف الخامس","الصف السادس","الصف الأول الإعدادي","الصف الثاني الإعدادي","الصف الثالث الإعدادي","الصف الأول الثانوي","الصف الثاني الثانوي","الصف الثالث الثانوي"];
+let SUBJECTS=["عربي","English","رياضيات","علوم","دراسات","فيزياء","كيمياء","أحياء","تاريخ","دين","ICT"];
+let state=JSON.parse(localStorage.getItem("ON_STATE")||'{"points":0,"done":0,"users":[],"hw":[],"myLessons":[]}');
+function save(){localStorage.setItem("ON_STATE",JSON.stringify(state));updateUI()}
+function updateUI(){document.getElementById("pointsHome").textContent=state.points;document.getElementById("pointsGame").textContent=state.points;document.getElementById("doneHome").textContent=state.done;document.getElementById("dashPoints").textContent=state.points;document.getElementById("dashProg").style.width=Math.min(state.done*10,100)+"%";document.getElementById("totalUsers").textContent=state.users.length;document.getElementById("totalLessons").textContent=LESSONS.length+state.myLessons.length;document.getElementById("totalHW").textContent=state.hw.length}
+function show(id){document.querySelectorAll(".wrap>div").forEach(d=>d.classList.add("hidden"));document.getElementById(id).classList.remove("hidden");document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));window.scrollTo(0,0);if(id=="dashboard")renderDash();if(id=="exams")renderExams();if(id=="library")renderLessons()}
+function enableSound(){try{let ctx=new (window.AudioContext||window.webkitAudioContext)();ctx.resume();let o=ctx.createOscillator();o.connect(ctx.destination);o.start();o.stop(ctx.currentTime+0.3);speak("Welcome to ON! Let's learn English and Arabic!")}catch(e){alert("فعّل الصوت من إعدادات المتصفح")}}
+function speak(t,lang){try{let u=new SpeechSynthesisUtterance(t);u.lang=lang||"ar-EG";u.rate=0.9;u.volume=1;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+function saveName(){let n=document.getElementById("studentName").value;localStorage.setItem("ON_NAME",n);document.getElementById("dashName").textContent=n||"-"}
+function doLogin(){let role=document.getElementById("role").value,name=document.getElementById("loginName").value||"طالب أون",grade=document.getElementById("loginGrade").value||"KG2";state.users.push({name,role,grade});save();document.getElementById("userLine").textContent=name+" - "+role;document.getElementById("dashRole").textContent=role;document.getElementById("dashName").textContent=name;document.getElementById("dashGrade").textContent=grade;document.getElementById("dashMsg").textContent="أهلاً بيك يا "+name+" في أون ☀️";alert("أهلاً بيك في ON يا "+name);show("dashboard")}
+function renderGrades(){document.getElementById("grades").innerHTML=GRADES.map(g=>`<button class="btn blue" onclick="document.getElementById('filterSubject').value='';renderLessons();show('library')">${g}</button>`).join("")}
+function renderSubjects(){document.getElementById("subjectsHome").innerHTML=SUBJECTS.map(s=>`<div class="lesson"><b>${s}</b><p class="small">دروس + شرح صوتي + اختبارات</p><button class="btn" onclick="document.getElementById('filterSubject').value='${s}';renderLessons();show('library')">افتح ${s}</button></div>`).join("");let f=document.getElementById("filterSubject");f.innerHTML='<option value="">كل المواد</option>'+SUBJECTS.map(s=>`<option>${s}</option>`).join("")}
+function renderLessons(){let q=(document.getElementById("searchBox").value||"").toLowerCase(),f=document.getElementById("filterSubject").value;let all=[...LESSONS,...state.myLessons].filter(l=>(!f||l.subject==f)&&(!q||(l.title+l.body).toLowerCase().includes(q)));document.getElementById("lessons").innerHTML=all.map(l=>`<div class="lesson"><img src="${l.img}"><h3>${l.title}</h3><p><span class="badge">${l.subject}</span> <span class="badge">${l.grade}</span></p><p>${l.body}</p><p><b>⭐ نقطة الامتحان:</b> ${l.exam}</p><button class="btn" onclick="speak('${l.title} . ${l.body}','ar-EG')">🎧 اسمع الشرح 🔊</button><button class="btn green" onclick="finishLesson(${l.id})">تم إنهاء الدرس ✅</button><div>${l.qs.map((qq,qi)=>`<div class="q"><b>${qq.q}</b>${qq.o.map((o,oi)=>`<button class="opt" onclick="checkAns(this,${oi==qq.a})">${o}</button>`).join("")}</div>`).join("")}</div></div>`).join("")||"<p>لا توجد دروس مطابقة، جرب كلمة تانية.</p>"}
+function checkAns(el,ok){el.classList.add(ok?"correct":"wrong");if(ok){state.points+=10;try{speak("Excellent! Great job!","en-US")}catch(e){} }else{speak("Try again","en-US")}save();alert(ok?"أحسنت! +10 نقاط ذهبية ⭐":"حاول تاني، انت تقدر 💪")}
+function finishLesson(id){state.done++;state.points+=20;save();alert("ممتاز! خلصت الدرس +20 نقطة 🎉")}
+function addLesson(){let t=document.getElementById("tTitle").value,s=document.getElementById("tSubject").value,b=document.getElementById("tBody").value;if(!t||!b)return alert("اكتب عنوان وشرح الدرس");state.myLessons.push({id:Date.now(),grade:"إضافة معلم",subject:s||"عام",title:t,img:"https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=800",body:b,exam:"درس من المعلم - ركز عليه",qs:[{q:"فهمت الدرس؟",o:["نعم فهمت","محتاج مراجعة"],a:0}]});save();renderLessons();alert("تم إضافة الدرس ✅")}
+function addHW(){let v=document.getElementById("hwText").value;if(!v)return;state.hw.push(v);save();renderDash();alert("تم إضافة الواجب ✅")}
+function addSubject(){let v=document.getElementById("newSubject").value;if(!v)return;SUBJECTS.push(v);renderSubjects();alert("تم إضافة المادة ✅")}
+function clearAll(){if(confirm("متأكد تمسح بيانات الطلاب؟")){state.users=[];state.hw=[];save();renderDash()}}
+function renderDash(){document.getElementById("hwList").innerHTML=state.hw.map(h=>`<p>📌 ${h}</p>`).join("");document.getElementById("myHW").innerHTML=state.hw.map(h=>`<p>📌 ${h} - <button class="btn green" onclick="alert('تم تسليم الواجب ✅')">تسليم</button></p>`).join("")||"لا توجد واجبات حالياً";document.getElementById("usersList").innerHTML=state.users.map(u=>`<p>${u.name} - ${u.role} - ${u.grade}</p>`).join("")||"لا يوجد طلاب مسجلين بعد";document.getElementById("certs").innerHTML=state.points>=85?`<div class="card" style="text-align:center"><h3>🏆 شهادة تفوق</h3><p>الطالب: <b>${localStorage.getItem("ON_NAME")||"طالب أون"}</b></p><p>حصل على ${state.points} نقطة في منصة ON</p><p><b>By : Mr.Sayed Mahrous</b></p></div>`:"اجمع 85 نقطة عشان تاخد شهادتك 🏆"}
+function renderExams(){let all=[...LESSONS,...state.myLessons];let qs=[];all.forEach(l=>l.qs.forEach(q=>qs.push(q)));document.getElementById("examArea").innerHTML=`<p>امتحان شامل من ${qs.length} سؤال - اختار الإجابة الصح</p>`+qs.slice(0,10).map((qq,i)=>`<div class="q"><b>${i+1}. ${qq.q}</b>${qq.o.map((o,oi)=>`<button class="opt" onclick="checkAns(this,${oi==qq.a})">${o}</button>`).join("")}</div>`).join("");document.getElementById("bank").innerHTML=all.map(l=>`<div class="q"><b>${l.title} - ${l.subject}</b><p>⭐ ${l.exam}</p></div>`).join("")}
+function memoryGame(){let cards=["🍎","🍎","🐱","🐱","⚽","⚽","🌞","🌞"];cards.sort(()=>Math.random()-0.5);document.getElementById("gameArea").innerHTML=`<p>اضغط على الكروت وطابق الشكلين المتشابهين</p><div class="grid">${cards.map((c,i)=>`<button class="btn" style="font-size:30px" onclick="this.textContent='${c}';state.points+=5;save()">${i+1}</button>`).join("")}</div>`}
+function speedGame(){let n1=Math.floor(Math.random()*10),n2=Math.floor(Math.random()*10);let ans=prompt(`تحدي السرعة ⏱️ : ${n1} + ${n2} = ؟`);if(parseInt(ans)==n1+n2){state.points+=20;save();alert("صح! +20 ⭐")}else alert("الإجابة الصح: "+(n1+n2))}
+function listenGame(){let w=["Cat","Dog","Sun","Apple"];let word=w[Math.floor(Math.random()*w.length)];speak(word,"en-US");let ans=prompt("اسمع الكلمة اللي اتنطقت واكتبها هنا (Cat / Dog / Sun / Apple)");if(ans&&ans.toLowerCase()==word.toLowerCase()){state.points+=15;save();alert("ممتاز! +15 ⭐")}else alert("الكلمة كانت: "+word)}
+renderGrades();renderSubjects();renderLessons();renderExams();renderDash();updateUI();
+document.getElementById("dashName").textContent=localStorage.getItem("ON_NAME")||"-";
+</script>
+</body>
+</html>
